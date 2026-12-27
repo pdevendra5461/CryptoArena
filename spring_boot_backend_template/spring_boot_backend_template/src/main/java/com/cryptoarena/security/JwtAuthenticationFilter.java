@@ -1,0 +1,78 @@
+package com.cryptoarena.security;
+
+import java.io.IOException;
+
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import io.jsonwebtoken.JwtException;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Component
+@RequiredArgsConstructor
+@Slf4j
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+	private final JwtService jwtService;
+	private final CustomUserDetailsService customUserDetailsService;
+
+	@Override
+	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
+			throws ServletException, IOException {
+
+		try {
+
+			String authHeader = request.getHeader("Authorization");
+
+			// No JWT Present
+			if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+				filterChain.doFilter(request, response);
+				return;
+			}
+
+			// Extract JWT
+			String jwt = authHeader.substring(7);
+
+			// Extract Email
+			String email = jwtService.extractUsername(jwt);
+
+			// Authenticate only if not already authenticated
+			if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+
+				UserDetails userDetails = customUserDetailsService.loadUserByUsername(email);
+
+				if (jwtService.isTokenValid(jwt, userDetails.getUsername())) {
+
+					UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(userDetails,
+							null, userDetails.getAuthorities());
+
+					authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+
+					SecurityContextHolder.getContext().setAuthentication(authToken);
+				}
+			}
+
+			filterChain.doFilter(request, response);
+
+		} catch (JwtException ex) {
+
+			log.error("Invalid JWT : {}", ex.getMessage());
+
+			SecurityContextHolder.clearContext();
+
+			response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+			response.getWriter().write("Invalid JWT Token");
+
+		}
+
+	}
+}

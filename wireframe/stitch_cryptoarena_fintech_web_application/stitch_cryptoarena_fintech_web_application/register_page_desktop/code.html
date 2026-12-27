@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | CryptoArena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9ff",
+                    "inverse-primary": "#b7c4ff",
+                    "on-primary-container": "#dfe3ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#dee3eb",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c3c5d9",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#5cfd80",
+                    "inverse-on-surface": "#edf1f9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#cc0d11",
+                    "on-primary-fixed-variant": "#0038b6",
+                    "primary-fixed": "#dde1ff",
+                    "surface-dim": "#d6dae2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#a10007",
+                    "inverse-surface": "#2c3137",
+                    "tertiary-fixed": "#ffdad5",
+                    "secondary": "#006e2a",
+                    "surface-tint": "#004ced",
+                    "surface-container-high": "#e4e8f1",
+                    "on-surface": "#171c22",
+                    "surface-container-low": "#f0f4fc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171c22",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "secondary-fixed": "#69ff87",
+                    "background": "#f7f9ff",
+                    "surface": "#f7f9ff",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0052ff",
+                    "on-primary-fixed": "#001452",
+                    "secondary-fixed-dim": "#3ce36a",
+                    "surface-variant": "#dee3eb",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eaeef6",
+                    "on-secondary-fixed": "#002108",
+                    "on-secondary-fixed-variant": "#00531e",
+                    "outline": "#737688",
+                    "on-surface-variant": "#434656",
+                    "on-tertiary-fixed": "#410001",
+                    "on-secondary-container": "#00732c",
+                    "primary": "#003ec7",
+                    "on-tertiary-container": "#ffddd8",
+                    "tertiary-fixed-dim": "#ffb4aa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "24px",
+                    "stack-sm": "8px",
+                    "container-max": "1440px",
+                    "stack-xs": "4px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "button": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0px 12px 32px rgba(30, 35, 41, 0.08);
+        }
+        .input-focus-ring:focus {
+            outline: none;
+            border-color: #003ec7;
+            box-shadow: 0 0 0 4px rgba(0, 62, 199, 0.1);
+        }
+        body {
+            background-color: #f7f9ff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface bg-surface">
+<!-- Top Navigation (Reduced / Task-Focused) -->
+<nav class="flex justify-between items-center w-full px-margin-desktop h-16 bg-surface/80 backdrop-blur-md sticky top-0 z-50">
+<div class="font-headline-md text-headline-md font-bold text-primary">CryptoArena</div>
+<div class="flex items-center gap-stack-md">
+<span class="font-body-md text-on-surface-variant">Already have an account?</span>
+<a class="font-button text-primary hover:underline transition-all" href="#">Log In</a>
+</div>
+</nav>
+<main class="flex-grow flex items-center justify-center py-stack-lg px-margin-mobile">
+<!-- Main Content Area with Split Layout for Professional Feel -->
+<div class="max-w-[1100px] w-full grid md:grid-cols-2 gap-gutter items-center">
+<!-- Left Side: Branding & Trust Signals -->
+<div class="hidden md:flex flex-col gap-stack-lg pr-margin-desktop">
+<div class="space-y-stack-sm">
+<h1 class="font-headline-xl text-headline-xl text-on-surface">Experience Institutional Grade <span class="text-primary">Crypto Trading</span>.</h1>
+<p class="font-body-lg text-on-surface-variant leading-relaxed">Join 2M+ professional traders worldwide on India's most secure and liquid cryptocurrency arena.</p>
+</div>
+<div class="grid grid-cols-1 gap-stack-md">
+<!-- Trust Card 1 -->
+<div class="flex items-start gap-stack-md p-stack-md bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary text-[32px]">shield_person</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Bank-Grade Security</h3>
+<p class="font-body-sm text-on-surface-variant">Cold storage and multi-sig protection for all digital assets.</p>
+</div>
+</div>
+<!-- Trust Card 2 -->
+<div class="flex items-start gap-stack-md p-stack-md bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-primary text-[32px]">speed</span>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Ultra-Low Latency</h3>
+<p class="font-body-sm text-on-surface-variant">Execute trades in milliseconds with our high-frequency matching engine.</p>
+</div>
+</div>
+</div>
+<!-- Abstract Decorative Element -->
+<div class="relative w-full h-48 rounded-2xl overflow-hidden mt-stack-lg">
+<div class="absolute inset-0 bg-primary opacity-5"></div>
+<div class="w-full h-full bg-cover bg-center mix-blend-overlay opacity-60" data-alt="A clean, professional 3D abstract visualization of global financial networks and crypto data nodes glowing in soft blue and white colors. The lighting is crisp and modern, reflecting a sense of high-technology, speed, and institutional security. Minimalist and corporate aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBqUa7wtIpqAW06jThkektlwH1eQcHhlqUi0fBs9pDv9hr1eURO7dS9P3laIFDZnj-1sWrSAjbE_tJ2MH0HuVPtyqo70jObb7iGYngvhLXt6fcl6ty2BfWAyzPfcFpm9DxK8o1u3kdoXXUhUlgjNVm7SO5EPa0VPfn-1eC3Idfc4tNX602dmD8-yrDSGA42STDsWcTeayWRH90VESxsX-xbU7njAZkKRo2SYZWc43etI726zyGUicuiwcCIr5OPDP6xqgnnz6HwG0c')"></div>
+</div>
+</div>
+<!-- Right Side: Registration Form -->
+<div class="auth-card p-stack-lg rounded-xl border border-outline-variant">
+<div class="mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-stack-xs">Create Account</h2>
+<p class="font-body-md text-on-surface-variant">Start your journey into the CryptoArena today.</p>
+</div>
+<form class="flex flex-col gap-stack-md">
+<!-- Username -->
+<div class="flex flex-col gap-stack-xs">
+<label class="font-button text-on-surface-variant" for="username">Username</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">person</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="username" placeholder="Choose a unique username" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-stack-xs">
+<label class="font-button text-on-surface-variant" for="email">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">mail</span>
+<input class="w-full pl-10 pr-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="email" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Mobile -->
+<div class="flex flex-col gap-stack-xs">
+<label class="font-button text-on-surface-variant" for="mobile">Mobile Number</label>
+<div class="flex gap-stack-sm">
+<select class="w-24 px-3 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface input-focus-ring transition-all appearance-none cursor-pointer">
+<option>+91</option>
+<option>+1</option>
+<option>+44</option>
+</select>
+<div class="relative flex-grow">
+<input class="w-full px-4 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="mobile" placeholder="98765 43210" type="tel"/>
+</div>
+</div>
+</div>
+<!-- Passwords Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Password -->
+<div class="flex flex-col gap-stack-xs">
+<label class="font-button text-on-surface-variant" for="password">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock</span>
+<input class="w-full pl-10 pr-10 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="password" placeholder="••••••••" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Confirm Password -->
+<div class="flex flex-col gap-stack-xs">
+<label class="font-button text-on-surface-variant" for="confirm_password">Confirm Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">lock_reset</span>
+<input class="w-full pl-10 pr-10 py-3 bg-white border border-outline-variant rounded-lg font-body-md text-on-surface input-focus-ring transition-all" id="confirm_password" placeholder="••••••••" type="password"/>
+</div>
+</div>
+</div>
+<!-- Terms Checkbox -->
+<div class="flex items-start gap-stack-sm mt-stack-sm">
+<input class="mt-1 w-4 h-4 text-primary border-outline-variant rounded focus:ring-primary" id="terms" type="checkbox"/>
+<label class="font-body-sm text-on-surface-variant" for="terms">
+                            I agree to the <a class="text-primary hover:underline" href="#">Terms of Service</a> and <a class="text-primary hover:underline" href="#">Privacy Policy</a>, and certify that I am over 18 years of age.
+                        </label>
+</div>
+<!-- CTA -->
+<button class="mt-stack-md w-full py-4 bg-primary text-on-primary font-button rounded-lg hover:bg-on-primary-fixed-variant active:scale-[0.98] transition-all flex justify-center items-center gap-stack-sm" type="submit">
+                        Create Account
+                        <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Divider -->
+<div class="relative py-stack-md flex items-center">
+<div class="flex-grow border-t border-outline-variant"></div>
+<span class="px-4 font-body-sm text-outline">OR REGISTER WITH</span>
+<div class="flex-grow border-t border-outline-variant"></div>
+</div>
+<!-- Social Auth -->
+<div class="grid grid-cols-2 gap-stack-md">
+<button class="flex items-center justify-center gap-stack-sm py-2.5 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<img alt="Google" class="w-5 h-5" data-alt="The official multi-colored Google logo icon in a high-resolution, clean vector style on a white background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYeAsncEW06ph15Em8MRy6kjd2-aH43nWT1oHip4ahWa92WSI21fQDKRm7iGRW0dRBJ4Uj5QLzhrzN-QwZXCKuDQePmPCjC-yu9RmtgOmg-saLWlamgRrtszfsr4E7q5m7_aIC81-sjqfGYOJKqT03I_z2Z3KfrZQG3IJGaJQYU-O85cJaFon1wqvJwxUlgThRpm5axHS2BjxZuLHE6tMzuTOSQ693QdWrYDHG4BRqeHM-DeDAQciUdWr_FMhAGQcUTisyDUr7hUw"/>
+<span class="font-button text-on-surface-variant">Google</span>
+</button>
+<button class="flex items-center justify-center gap-stack-sm py-2.5 border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined text-[24px] text-on-surface">fingerprint</span>
+<span class="font-button text-on-surface-variant">Passkey</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+</main>
+<!-- Professional Footer -->
+<footer class="w-full py-stack-lg px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-highest mt-stack-lg">
+<div class="flex flex-col gap-stack-xs text-center md:text-left">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">CryptoArena</div>
+<p class="font-body-sm text-on-surface-variant">© 2024 CryptoArena India. Professional Grade Trading.</p>
+</div>
+<div class="flex gap-stack-lg flex-wrap justify-center">
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Support</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Risk Disclosure</a>
+</div>
+</footer>
+<script>
+        // Micro-interaction for password visibility
+        document.querySelectorAll('button[type="button"]').forEach(btn => {
+            if (btn.querySelector('.material-symbols-outlined')?.innerText === 'visibility') {
+                btn.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('input');
+                    const icon = this.querySelector('.material-symbols-outlined');
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.innerText = 'visibility_off';
+                    } else {
+                        input.type = 'password';
+                        icon.innerText = 'visibility';
+                    }
+                });
+            }
+        });
+
+        // Simple form validation simulation
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = `<span class="animate-spin material-symbols-outlined text-[20px]">progress_activity</span> Processing...`;
+            
+            setTimeout(() => {
+                btn.innerHTML = `<span class="material-symbols-outlined text-[20px]">check_circle</span> Success!`;
+                btn.classList.replace('bg-primary', 'bg-secondary');
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-secondary', 'bg-primary');
+                }, 2000);
+            }, 1500);
+        });
+    </script>
+</body></html>

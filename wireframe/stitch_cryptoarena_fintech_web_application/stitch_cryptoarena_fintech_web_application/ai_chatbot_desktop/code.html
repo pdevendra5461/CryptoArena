@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Chatbot - CryptoArena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9ff",
+                    "inverse-primary": "#b7c4ff",
+                    "on-primary-container": "#dfe3ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#dee3eb",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c3c5d9",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#5cfd80",
+                    "inverse-on-surface": "#edf1f9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#cc0d11",
+                    "on-primary-fixed-variant": "#0038b6",
+                    "primary-fixed": "#dde1ff",
+                    "surface-dim": "#d6dae2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#a10007",
+                    "inverse-surface": "#2c3137",
+                    "tertiary-fixed": "#ffdad5",
+                    "secondary": "#006e2a",
+                    "surface-tint": "#004ced",
+                    "surface-container-high": "#e4e8f1",
+                    "on-surface": "#171c22",
+                    "surface-container-low": "#f0f4fc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171c22",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "secondary-fixed": "#69ff87",
+                    "background": "#f7f9ff",
+                    "surface": "#f7f9ff",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0052ff",
+                    "on-primary-fixed": "#001452",
+                    "secondary-fixed-dim": "#3ce36a",
+                    "surface-variant": "#dee3eb",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eaeef6",
+                    "on-secondary-fixed": "#002108",
+                    "on-secondary-fixed-variant": "#00531e",
+                    "outline": "#737688",
+                    "on-surface-variant": "#434656",
+                    "on-tertiary-fixed": "#410001",
+                    "on-secondary-container": "#00732c",
+                    "primary": "#003ec7",
+                    "on-tertiary-container": "#ffddd8",
+                    "tertiary-fixed-dim": "#ffb4aa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "24px",
+                    "stack-sm": "8px",
+                    "container-max": "1440px",
+                    "stack-xs": "4px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "button": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .chat-scrollbar::-webkit-scrollbar { width: 6px; }
+        .chat-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .chat-scrollbar::-webkit-scrollbar-thumb { background: #dee3eb; border-radius: 10px; }
+        .glass-panel { backdrop-filter: blur(8px); background: rgba(247, 249, 255, 0.8); }
+        .typing-dot { animation: typing 1.4s infinite ease-in-out; }
+        @keyframes typing { 0%, 80%, 100% { opacity: 0.2; } 40% { opacity: 1; } }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-stack-lg border-r border-outline-variant bg-surface-container-low dark:bg-inverse-surface w-64 z-40 hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">CryptoArena</h1>
+<p class="font-label-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Pro Trader</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 overflow-y-auto chat-scrollbar">
+<!-- Nav Items Mapping -->
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-mono text-label-mono">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+<span class="font-label-mono text-label-mono">Markets</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="font-label-mono text-label-mono">Watchlist</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-mono text-label-mono">Alerts</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-label-mono text-label-mono">Paper Trading</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="pie_chart">pie_chart</span>
+<span class="font-label-mono text-label-mono">Portfolio</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label-mono text-label-mono">Leaderboard</span>
+</a>
+<a class="flex items-center gap-stack-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-label-mono text-label-mono">AI Chatbot</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="workspace_premium">workspace_premium</span>
+<span class="font-label-mono text-label-mono">Premium</span>
+</a>
+</nav>
+<div class="px-4 mt-auto pt-stack-lg border-t border-outline-variant/30 flex flex-col gap-2">
+<button class="bg-primary text-on-primary py-3 px-4 rounded-xl font-button flex items-center justify-center gap-2 mb-4 hover:opacity-90 transition-opacity">
+                Upgrade to Premium
+            </button>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-mono text-label-mono">Profile</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-mono text-label-mono">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 flex flex-col h-screen overflow-hidden">
+<!-- Header -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined md:hidden" data-icon="menu">menu</span>
+<h2 class="font-headline-md text-headline-md font-bold text-primary">Arena Assistant</h2>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="hidden md:flex items-center gap-2 px-3 py-1 bg-surface-container text-on-surface-variant rounded-full text-xs font-medium">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                    Live Market Feed
+                </div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a diverse cryptocurrency trader, medium shot, soft studio lighting, blurred financial office background, realistic high-end corporate photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZK5H9IM8pap3l8n4AXkQHr6z3CJL6L_KruUh7lJALg9ArdwnetA6l0TIiyyzw3u_8Aixe4_5Ha3cbVCoRiGBt03isVvg5mF9V25uCGfzFJQYj2qYeZ-2DsAdgGA27ELMeREx7UuFZqr-y0i0EcUDLu2JT5xPZX4Worb4-6U7GCA_IEScKTXW0UPyDbeCK63IqtmCza9jN3A-TD2KJ6T-veSlI18nRLBJ4xtTdUTWmZVLMIdtgn1xlsWZrD61petUXmuZ3avBX84A"/>
+</div>
+</div>
+</header>
+<section class="flex flex-1 overflow-hidden">
+<!-- Chat History Sidebar -->
+<aside class="w-80 border-r border-outline-variant bg-surface-container-lowest hidden lg:flex flex-col">
+<div class="p-stack-md border-b border-outline-variant">
+<button class="w-full flex items-center justify-center gap-2 border border-outline border-dashed rounded-xl py-3 text-primary hover:bg-primary/5 transition-colors font-button">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        New Analysis
+                    </button>
+</div>
+<div class="flex-1 overflow-y-auto chat-scrollbar p-2 space-y-1">
+<div class="px-3 py-2 text-[11px] font-bold text-outline uppercase tracking-tighter">Recent Chats</div>
+<!-- Chat History Item (Active) -->
+<div class="group relative bg-primary-container/10 border-l-4 border-primary px-4 py-3 rounded-r-lg cursor-pointer">
+<div class="flex justify-between items-start mb-1">
+<span class="font-semibold text-sm truncate pr-4">Bitcoin Bull Case 2024</span>
+<span class="text-[10px] text-outline">14:02</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">"Looking at the halving cycles..."</p>
+</div>
+<!-- Chat History Item -->
+<div class="group px-4 py-3 rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-1">
+<span class="font-semibold text-sm truncate">Ethereum Gas Strategy</span>
+<span class="text-[10px] text-outline">Yesterday</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">How to optimize L2 bridging costs.</p>
+</div>
+<!-- Chat History Item -->
+<div class="group px-4 py-3 rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-1">
+<span class="font-semibold text-sm truncate">Altcoin Portfolio Risk</span>
+<span class="text-[10px] text-outline">2 days ago</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">Diversification vs Concentration.</p>
+</div>
+<div class="px-3 py-4 text-[11px] font-bold text-outline uppercase tracking-tighter">Last Week</div>
+<div class="group px-4 py-3 rounded-lg cursor-pointer hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start mb-1">
+<span class="font-semibold text-sm truncate">Explain Solana's Proof of History</span>
+<span class="text-[10px] text-outline">Nov 12</span>
+</div>
+<p class="text-xs text-on-surface-variant truncate">A deep dive into node synchronization.</p>
+</div>
+</div>
+</aside>
+<!-- Main Chat Interface -->
+<div class="flex-1 flex flex-col relative">
+<!-- Chat Window -->
+<div class="flex-1 overflow-y-auto p-margin-desktop space-y-stack-lg chat-scrollbar bg-surface-bright" id="chat-window">
+<!-- AI Welcome Message -->
+<div class="flex gap-4 max-w-3xl">
+<div class="w-10 h-10 flex-shrink-0 bg-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/20 self-start">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-stack-md rounded-2xl rounded-tl-none shadow-sm">
+<p class="text-body-md leading-relaxed">Welcome back to <strong>Arena Intelligence</strong>. I have analyzed the last 24 hours of market movements, on-chain data, and social sentiment. How can I assist your trading strategy today?</p>
+<div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+<button class="flex items-center gap-2 p-2 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-xs text-left transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                                    Market Volatility Report
+                                </button>
+<button class="flex items-center gap-2 p-2 rounded-lg bg-surface-container hover:bg-surface-container-high border border-outline-variant/30 text-xs text-left transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="account_balance_wallet">account_balance_wallet</span>
+                                    Portfolio Audit
+                                </button>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-4 max-w-3xl ml-auto flex-row-reverse">
+<div class="w-10 h-10 flex-shrink-0 bg-secondary-container rounded-xl flex items-center justify-center text-on-secondary-container self-start">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div class="bg-primary text-on-primary p-stack-md rounded-2xl rounded-tr-none shadow-md">
+<p class="text-body-md">Can you explain why Bitcoin is showing high resistance at the $68k level despite the ETF inflows?</p>
+</div>
+</div>
+<!-- AI Response with Data Viz -->
+<div class="flex gap-4 max-w-3xl">
+<div class="w-10 h-10 flex-shrink-0 bg-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/20 self-start">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant p-stack-md rounded-2xl rounded-tl-none shadow-sm space-y-4">
+<p class="text-body-md leading-relaxed">Resistance at $68,000 is primarily driven by <strong>Order Book Congestion</strong> and psychological "front-running" of the previous All-Time High. Here's the breakdown:</p>
+<!-- Analysis Card -->
+<div class="bg-surface-container rounded-xl p-3 border border-outline-variant/30">
+<div class="flex items-center justify-between mb-2">
+<h4 class="text-xs font-bold uppercase tracking-wide text-on-surface-variant">Key Drivers</h4>
+<span class="text-[10px] bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-bold">On-Chain Verified</span>
+</div>
+<ul class="space-y-2">
+<li class="flex items-center gap-2 text-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        Heavy sell-walls identified between $68.2k - $69.5k.
+                                    </li>
+<li class="flex items-center gap-2 text-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        Miners are currently offloading at a 4-month high.
+                                    </li>
+<li class="flex items-center gap-2 text-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                                        ETF inflows are being offset by spot sell pressure on Binance/Coinbase.
+                                    </li>
+</ul>
+</div>
+<p class="text-body-md">Would you like me to pull the liquidations heatmap for this range?</p>
+</div>
+</div>
+<!-- AI Typing Indicator (Invisible by default) -->
+<div class="hidden flex gap-4 max-w-3xl" id="typing-indicator">
+<div class="w-10 h-10 flex-shrink-0 bg-primary/10 rounded-xl flex items-center justify-center text-primary border border-primary/20 self-start">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant px-4 py-3 rounded-2xl rounded-tl-none flex gap-1 items-center">
+<span class="w-1.5 h-1.5 bg-outline rounded-full typing-dot"></span>
+<span class="w-1.5 h-1.5 bg-outline rounded-full typing-dot" style="animation-delay: 0.2s"></span>
+<span class="w-1.5 h-1.5 bg-outline rounded-full typing-dot" style="animation-delay: 0.4s"></span>
+</div>
+</div>
+</div>
+<!-- Input Area (Fixed Bottom) -->
+<div class="p-4 md:p-margin-desktop bg-surface-bright/80 backdrop-blur-md">
+<!-- Quick Suggestions -->
+<div class="max-w-4xl mx-auto mb-4 flex gap-2 overflow-x-auto no-scrollbar pb-2">
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-semibold hover:bg-primary hover:text-on-primary transition-all shadow-sm">
+                            What is Bitcoin?
+                        </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-semibold hover:bg-primary hover:text-on-primary transition-all shadow-sm">
+                            Explain Blockchain
+                        
+</button><button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-semibold hover:bg-primary hover:text-on-primary transition-all shadow-sm">
+                            Latest SOL News
+                        </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-semibold hover:bg-primary hover:text-on-primary transition-all shadow-sm">
+                            Price Prediction: ETH
+                        </button>
+<button class="whitespace-nowrap px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-semibold hover:bg-primary hover:text-on-primary transition-all shadow-sm">
+                            Top Gainers 24h
+                        </button>
+</div>
+<!-- Input Box -->
+<div class="max-w-4xl mx-auto relative group">
+<div class="absolute inset-0 bg-primary/10 rounded-2xl blur-xl group-focus-within:bg-primary/20 transition-all duration-300"></div>
+<div class="relative bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-xl flex items-end p-2 focus-within:ring-2 focus-within:ring-primary/20 focus-within:border-primary transition-all">
+<button class="p-3 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<textarea class="flex-1 bg-transparent border-none focus:ring-0 text-body-md py-3 resize-none max-h-40 chat-scrollbar overflow-y-auto" id="chat-input" oninput="this.style.height = '';this.style.height = this.scrollHeight + 'px'" placeholder="Ask anything about cryptocurrency..." rows="1"></textarea>
+<button class="p-3 bg-primary text-on-primary rounded-xl hover:opacity-90 transition-opacity active:scale-95 disabled:opacity-50" id="send-button">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+<div class="flex justify-between items-center px-4 py-2 text-[10px] text-outline">
+<div class="flex gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="bolt">bolt</span> GPT-4 Pro</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]" data-icon="verified">verified</span> Trading Engine Active</span>
+</div>
+<span>Shift + Enter for new line</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Micro-interactions Script -->
+<script>
+        const input = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-button');
+        const chatWindow = document.getElementById('chat-window');
+        const typingIndicator = document.getElementById('typing-indicator');
+
+        function scrollToBottom() {
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+
+        function createMessage(text, isUser = true) {
+            const wrapper = document.createElement('div');
+            wrapper.className = `flex gap-4 max-w-3xl ${isUser ? 'ml-auto flex-row-reverse' : ''}`;
+            
+            const icon = document.createElement('div');
+            icon.className = `w-10 h-10 flex-shrink-0 ${isUser ? 'bg-secondary-container text-on-secondary-container' : 'bg-primary/10 text-primary border border-primary/20'} rounded-xl flex items-center justify-center self-start`;
+            icon.innerHTML = `<span class="material-symbols-outlined">${isUser ? 'person' : 'smart_toy'}</span>`;
+            
+            const bubble = document.createElement('div');
+            bubble.className = `${isUser ? 'bg-primary text-on-primary rounded-tr-none' : 'bg-surface-container-low border border-outline-variant rounded-tl-none shadow-sm'} p-stack-md rounded-2xl`;
+            bubble.innerHTML = `<p class="text-body-md">${text}</p>`;
+            
+            wrapper.appendChild(icon);
+            wrapper.appendChild(bubble);
+            return wrapper;
+        }
+
+        function handleSend() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Add user message
+            const userMsg = createMessage(text, true);
+            chatWindow.insertBefore(userMsg, typingIndicator);
+            input.value = '';
+            input.style.height = 'auto';
+            scrollToBottom();
+
+            // Simulate AI response
+            typingIndicator.classList.remove('hidden');
+            scrollToBottom();
+
+            setTimeout(() => {
+                typingIndicator.classList.add('hidden');
+                const aiMsg = createMessage("I'm currently processing that request using the latest on-chain analytics. It looks like market liquidity is shifting towards stablecoins in anticipation of tomorrow's economic data release.", false);
+                chatWindow.insertBefore(aiMsg, typingIndicator);
+                scrollToBottom();
+            }, 1500);
+        }
+
+        sendBtn.addEventListener('click', handleSend);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSend();
+            }
+        });
+
+        // Initialize scroll
+        scrollToBottom();
+    </script>
+</body></html>

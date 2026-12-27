@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>CryptoArena | Institutional Crypto Trading</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9ff",
+                    "inverse-primary": "#b7c4ff",
+                    "on-primary-container": "#dfe3ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#dee3eb",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c3c5d9",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#5cfd80",
+                    "inverse-on-surface": "#edf1f9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#cc0d11",
+                    "on-primary-fixed-variant": "#0038b6",
+                    "primary-fixed": "#dde1ff",
+                    "surface-dim": "#d6dae2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#a10007",
+                    "inverse-surface": "#2c3137",
+                    "tertiary-fixed": "#ffdad5",
+                    "secondary": "#006e2a",
+                    "surface-tint": "#004ced",
+                    "surface-container-high": "#e4e8f1",
+                    "on-surface": "#171c22",
+                    "surface-container-low": "#f0f4fc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171c22",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "secondary-fixed": "#69ff87",
+                    "background": "#f7f9ff",
+                    "surface": "#f7f9ff",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0052ff",
+                    "on-primary-fixed": "#001452",
+                    "secondary-fixed-dim": "#3ce36a",
+                    "surface-variant": "#dee3eb",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eaeef6",
+                    "on-secondary-fixed": "#002108",
+                    "on-secondary-fixed-variant": "#00531e",
+                    "outline": "#737688",
+                    "on-surface-variant": "#434656",
+                    "on-tertiary-fixed": "#410001",
+                    "on-secondary-container": "#00732c",
+                    "primary": "#003ec7",
+                    "on-tertiary-container": "#ffddd8",
+                    "tertiary-fixed-dim": "#ffb4aa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "24px",
+                    "stack-sm": "8px",
+                    "container-max": "1440px",
+                    "stack-xs": "4px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "button": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        
+        body {
+            background-color: #f7f9ff;
+            color: #171c22;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .kinetic-gradient {
+            background: linear-gradient(135deg, #003ec7 0%, #0052ff 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #dee3eb;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-surface bg-background">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky flex justify-between items-center px-margin-mobile h-14 w-full z-50 bg-surface border-b border-surface-variant">
+<div class="flex items-center gap-4">
+<button class="transition-colors duration-200 active:opacity-70 text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-md text-headline-md font-bold text-primary">CryptoArena</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional high-resolution headshot of a young financial executive with a clean-cut look, wearing a modern charcoal suit. The lighting is soft and corporate, with a bright, minimalist white background that matches a clean light-mode UI aesthetic. The composition is a close-up profile avatar style with high clarity and neutral professional expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF0dzVwknRvR01jhyzATAAvwG3tIEkYI-3rSlIY8ytR2YHFI6DdHX-XQrygHe3Y7MmVmcwRCxi4M7hllvOlH6gBCtFDuspXoQn8hzsK3JGk9IKqRbPyT9RKan2xBIw_WLcr_rufg-Ei2anq6tIOUg8_T_NLK6VEoofbe4m1WWnMIFAd66-oVRMSEcNmrz-Y0zSnmLPN79GvfpI2ff34fe0Za2H83VGU8pQ4JioHoskZBxwLAGt010ZC7apH-aCFZ9uv_l9yr67A6E"/>
+</div>
+</div>
+</header>
+<main class="flex flex-col min-h-screen">
+<!-- Hero Section -->
+<section class="relative px-margin-mobile pt-10 pb-16 overflow-hidden">
+<div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-primary-fixed opacity-20 blur-3xl rounded-full"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-mono text-xs mb-6 animate-pulse">
+<span class="material-symbols-outlined text-[14px] mr-1" style="font-variation-settings: 'FILL' 1;">fiber_manual_record</span>
+                    LIVE MARKETS OPEN
+                </div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight mb-4">
+                    Track Crypto <br/>
+<span class="text-primary">Markets Real-Time</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xs mx-auto">
+                    Institutional-grade trading tools and real-time analytics for the modern crypto investor.
+                </p>
+<div class="flex flex-col w-full gap-3">
+<button class="kinetic-gradient text-on-primary font-button py-4 px-8 rounded-lg shadow-lg active:scale-95 transition-transform">
+                        Get Started Today
+                    </button>
+<button class="bg-surface border border-outline text-on-surface-variant font-button py-4 px-8 rounded-lg hover:bg-surface-container-low transition-colors">
+                        View Live Markets
+                    </button>
+</div>
+</div>
+<!-- Floating Data Widget -->
+<div class="mt-12 glass-card rounded-xl p-4 shadow-xl">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label-mono text-xs uppercase text-on-surface-variant">Top Movers</span>
+<span class="text-primary font-button text-xs">View All</span>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">currency_bitcoin</span>
+</div>
+<div>
+<p class="font-button text-sm">BTC/USDT</p>
+<p class="text-[10px] text-on-surface-variant">Bitcoin</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-mono text-sm">$64,281.50</p>
+<p class="font-label-mono text-xs text-secondary">+2.45%</p>
+</div>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm">drive_image</span>
+</div>
+<div>
+<p class="font-button text-sm">ETH/USDT</p>
+<p class="text-[10px] text-on-surface-variant">Ethereum</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-mono text-sm">$3,420.12</p>
+<p class="font-label-mono text-xs text-secondary">+1.82%</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dynamic Visualization (Shader placeholder) -->
+<section class="h-48 relative overflow-hidden bg-inverse-surface">
+
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="text-center">
+<p class="text-on-primary-container font-label-mono text-xs uppercase tracking-widest opacity-80 mb-2">Network Liquidity</p>
+<p class="text-on-primary font-headline-lg-mobile">$4.2B+ Daily Volume</p>
+</div>
+</div>
+</section>
+<!-- Vertical Feature Cards -->
+<section class="px-margin-mobile py-16 space-y-gutter">
+<div class="text-center mb-10">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Precision Features</h2>
+<div class="h-1 w-12 bg-primary mx-auto mt-2 rounded-full"></div>
+</div>
+<!-- Feature 1 -->
+<div class="bg-surface-container rounded-xl p-stack-lg border border-surface-variant">
+<div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary">bolt</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Instant Execution</h3>
+<p class="font-body-md text-on-surface-variant">Our high-frequency engine processes 50k transactions per second with sub-millisecond latency.</p>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface-container rounded-xl p-stack-lg border border-surface-variant">
+<div class="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-primary">security</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Cold Storage Guard</h3>
+<p class="font-body-md text-on-surface-variant">98% of digital assets are stored offline with multi-signature security protocols.</p>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container rounded-xl p-stack-lg border border-surface-variant">
+<div class="w-12 h-12 bg-tertiary-container rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-on-tertiary-container">analytics</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">Advanced Charts</h3>
+<p class="font-body-md text-on-surface-variant">Professional charting tools with over 100 technical indicators built into your phone.</p>
+</div>
+</section>
+<!-- Mobile Optimized Footer -->
+<footer class="bg-on-surface text-inverse-on-surface px-margin-mobile pt-16 pb-32">
+<div class="mb-12">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-surface-bright">CryptoArena</span>
+<p class="font-body-md mt-4 opacity-60">The future of high-stakes trading. Fast, secure, and intuitive.</p>
+</div>
+<div class="grid grid-cols-2 gap-8 mb-12">
+<div>
+<h4 class="font-button text-xs uppercase tracking-widest mb-6 opacity-40">Products</h4>
+<ul class="space-y-4 font-body-md">
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Spot Trading</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Derivatives</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Arena Wallet</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Earn</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-button text-xs uppercase tracking-widest mb-6 opacity-40">Company</h4>
+<ul class="space-y-4 font-body-md">
+<li><a class="hover:text-primary-fixed transition-colors" href="#">About</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Security</a></li>
+<li><a class="hover:text-primary-fixed transition-colors" href="#">Legal</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-8 border-t border-on-surface-variant/20 flex flex-col gap-6">
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-on-surface-variant/10 flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-on-surface-variant/10 flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-xl">public</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-on-surface-variant/10 flex items-center justify-center" href="#">
+<span class="material-symbols-outlined text-xl">forum</span>
+</a>
+</div>
+<p class="font-body-sm opacity-40">© 2024 CryptoArena Inc. All rights reserved. Financial markets involve significant risk.</p>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-2 pb-safe px-2 bg-surface shadow-lg border-t border-surface-variant">
+<!-- Home Active -->
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-mono text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="font-label-mono text-[10px]">Markets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-mono text-[10px]">Portfolio</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="font-label-mono text-[10px]">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined">more_horiz</span>
+<span class="font-label-mono text-[10px]">More</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for data widgets
+        document.querySelectorAll('.active\\:scale-95').forEach(el => {
+            el.addEventListener('touchstart', () => el.classList.add('scale-95'));
+            el.addEventListener('touchend', () => el.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>

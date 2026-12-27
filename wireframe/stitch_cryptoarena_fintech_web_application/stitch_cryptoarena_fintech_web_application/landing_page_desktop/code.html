@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CryptoArena | Track, Learn, Trade</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9ff",
+                    "inverse-primary": "#b7c4ff",
+                    "on-primary-container": "#dfe3ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#dee3eb",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c3c5d9",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#5cfd80",
+                    "inverse-on-surface": "#edf1f9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#cc0d11",
+                    "on-primary-fixed-variant": "#0038b6",
+                    "primary-fixed": "#dde1ff",
+                    "surface-dim": "#d6dae2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#a10007",
+                    "inverse-surface": "#2c3137",
+                    "tertiary-fixed": "#ffdad5",
+                    "secondary": "#006e2a",
+                    "surface-tint": "#004ced",
+                    "surface-container-high": "#e4e8f1",
+                    "on-surface": "#171c22",
+                    "surface-container-low": "#f0f4fc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171c22",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "secondary-fixed": "#69ff87",
+                    "background": "#f7f9ff",
+                    "surface": "#f7f9ff",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0052ff",
+                    "on-primary-fixed": "#001452",
+                    "secondary-fixed-dim": "#3ce36a",
+                    "surface-variant": "#dee3eb",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eaeef6",
+                    "on-secondary-fixed": "#002108",
+                    "on-secondary-fixed-variant": "#00531e",
+                    "outline": "#737688",
+                    "on-surface-variant": "#434656",
+                    "on-tertiary-fixed": "#410001",
+                    "on-secondary-container": "#00732c",
+                    "primary": "#003ec7",
+                    "on-tertiary-container": "#ffddd8",
+                    "tertiary-fixed-dim": "#ffb4aa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "24px",
+                    "stack-sm": "8px",
+                    "container-max": "1440px",
+                    "stack-xs": "4px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "button": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(240, 242, 245, 0.8);
+        }
+        .custom-slider-track {
+            height: 4px;
+            background: #dfe3ff;
+            border-radius: 2px;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 16px;
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-stack-lg">
+<span class="font-headline-md text-headline-md font-bold text-primary">CryptoArena</span>
+<nav class="hidden md:flex gap-stack-md">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Markets</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg font-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary w-64" placeholder="Search markets..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-opacity active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional close-up studio portrait of a confident young financial analyst with a neutral background, styled in a clean corporate modern aesthetic with soft high-key lighting to match the CryptoArena brand's focus on trust and institutional reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMYcNbJzfqqcoapNEC6YebgJNBL5RmXxiYmizbOPzkW_WuvX24x4eBReVpNnLndmNLisUPYXW9IFK9MlLPSljc7uJbCHMI_XPSm6Qepygb25OGT-CtoMF0Oxjyqj-IT7Tx70sLLj-MbQFIIoSwKNGZ8eaj_1iJ-Jled_gb86ZSyuazHWdb5nixU_ZV4k7Kcyif3us_2P4Lk8mdhYhsp-CZPkpAyC_8A1KnheYuOCn6tKDLZTni_JzXfHfSFr9rdax5pmNno0O6nL8"/>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto">
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex flex-col md:flex-row items-center px-margin-desktop py-stack-lg gap-stack-lg overflow-hidden">
+<div class="flex-1 z-10 space-y-stack-md">
+<div class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container/20 text-secondary border border-secondary/20">
+<span class="material-symbols-outlined text-[16px] mr-2" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-mono text-label-mono">INSTITUTIONAL GRADE PLATFORM</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl max-w-2xl leading-tight">
+                    Track Crypto Markets. <br/>
+<span class="text-primary">Learn.</span> Trade Risk-Free.
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    Experience professional-grade trading tools without the capital risk. Master the markets with real-time data, AI-driven insights, and a seamless paper trading environment designed for serious investors.
+                </p>
+<div class="flex flex-col sm:flex-row gap-stack-md pt-stack-sm">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-lg font-button hover:bg-primary-container transition-all shadow-md active:scale-95">
+                        Start Paper Trading
+                    </button>
+<button class="border border-primary text-primary px-8 py-3 rounded-lg font-button hover:bg-primary-fixed transition-all active:scale-95">
+                        Explore Markets
+                    </button>
+</div>
+<div class="flex items-center gap-stack-md pt-stack-lg text-on-surface-variant">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-slate-200">
+<img class="w-full h-full rounded-full" data-alt="Close up face of a satisfied woman professional trader, bright studio lighting, minimalist corporate background, 8k resolution, fintech style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHSDHkUCgEXA7cgsTEI5YGl5d0DRcOjtlbJ7Hq4YT9YAkaLfMOI1H973BoeEn1p8Gzo7y9g-vVuNCUKy1Q67TUgP96Hl79yN5eU_NBC2dH0-26fh4YZlJgdbETjIKlNaLW9BlwyfsZHcsvf0t2unp9A4tHmZs9qTwr2XNse3inKrXIirwVxtqq0tEF5V7XkGFQ3GYhIcAbCui6hRokNGS16fK_GNjItjSaFboiuA1gZL2zvWWuZIkNYe6vyaRZkv7UShlzFMpARWo"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-slate-300">
+<img class="w-full h-full rounded-full" data-alt="Profile of a male investor with glasses, focused expression, cinematic office lighting, clean blue and white palette, high detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0Mmkcn2JvL9UdgiuE7nusr1AhncPOHgEziP9Q6ItzMctXjglPbyRorpuBpN4LVtex1E1OWTgFpF73Y2z_01syRm94zaOkrTlA2dNZqEAZS2f7702I2StW5M9fY4IdL8Ik0TSma3Nd9atv_u2GJVcfmK_tOc4k8cbbINSotoXR-F3OmhGz6uVTzXPVFNUV8e_YLfCtbPjStzphtz-tqoaWvl9H_LCtzoSoVAIdOk9GNf7WThJ42swKHmlt6nNnbKK7vHVsUpod66s"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-slate-400">
+<img class="w-full h-full rounded-full" data-alt="Portrait of a young tech entrepreneur, smiling, vibrant lighting, professional photography, fintech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8zWqh21pesOzHbzZCcu1hoCwp0QV6B0EPI3boPIp-9JCAg36CipKAD6knVxCQqkB3C6vfULd9SYwLfK9wZupKQHvUGs3AquC-mrA3kKSBkuP9ax_MiX6s1X_qoM8ZJo7eSPUTPJHfnFEJSG_RX0PVw8uSryoWIrVGNM0xT8xXUpjhfNcSh6sw4SkeQ-TKXTossjLfEGO_x9vu3cH50EgLJYMbG_rTZGrCFhzOzqa_TLNqRpL2fpIPNv-ZSImZWtKLonrO0P8akaw"/>
+</div>
+</div>
+<span class="font-body-sm text-body-sm">Joined by <span class="font-bold text-on-surface">50,000+</span> traders this month</span>
+</div>
+</div>
+<div class="flex-1 relative w-full h-[400px] md:h-[600px]">
+<div class="absolute inset-0 z-0">
+
+</div>
+<!-- Abstract UI elements floating -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md aspect-video glass-effect rounded-xl shadow-2xl p-stack-md z-10 flex flex-col gap-3 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<div class="w-3 h-3 rounded-full bg-secondary-fixed-dim"></div>
+<div class="w-3 h-3 rounded-full bg-primary-container"></div>
+</div>
+<span class="font-label-mono text-label-mono">BTC / USDT</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-lg overflow-hidden p-2">
+<div class="w-full h-full bg-cover bg-center" data-alt="A clean, high-contrast trading chart visualization showing a bullish trend with green and red candlesticks against a soft white background. The style is institutional and kinetic, focusing on clarity and professional financial data representation with a limited palette of primary blue, deep greens, and sharp reds." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCpjX_16t21iNVZ5-YaStTmq84PA8gvbNaEJoYpv3ICpjwM9sOLVPBooQihygKrN_aYyZsIuFPhyB_k3ZfaqMkORG9BQ6YXWyu8thWXmtmQgw52cV5-Y9eX6q6cRBW2isvuuSWx8JEEWu9KEYvfsjSc1Ox-Q9R7rhvFm0h9ymxsiuH3cvyGLyXly583cz5xo4JcZQZoBkmOKhTR8awToSaweLogD2cv58kcyOfFAyIhvi1T-capu_P-6d6OxIOqTbqHNhEk2Y2QGyg')"></div>
+</div>
+</div>
+<div class="absolute top-1/4 right-0 w-32 h-32 glass-effect rounded-lg shadow-xl p-2 z-20 flex flex-col justify-center items-center transform -rotate-12 border-secondary-fixed border-2">
+<span class="font-label-mono text-label-mono text-secondary">+14.2%</span>
+<span class="font-body-sm text-body-sm">Portfolio</span>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="px-margin-desktop py-stack-lg">
+<div class="mb-stack-lg text-center">
+<h2 class="font-headline-lg text-headline-lg mb-2">Everything you need to master Crypto</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Precision tools designed for both beginners and professional market participants.</p>
+</div>
+<div class="bento-grid">
+<!-- Market -->
+<div class="col-span-12 md:col-span-6 lg:col-span-4 p-stack-md bg-white border border-surface-container-highest rounded-xl hover:shadow-lg transition-shadow group">
+<div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center mb-4 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Real-time Markets</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Institutional grade feeds with zero latency. Track thousands of pairs with precision.</p>
+<div class="h-1 w-full bg-surface-container-low rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+<!-- Paper Trading -->
+<div class="col-span-12 md:col-span-6 lg:col-span-8 p-stack-md bg-white border border-surface-container-highest rounded-xl hover:shadow-lg transition-shadow relative overflow-hidden group">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<div class="w-12 h-12 bg-secondary-container rounded-lg flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 rounded font-label-mono text-[10px]">MOST POPULAR</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Pro Paper Trading</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">Practice with $100,000 in virtual funds. Test complex strategies and order types without risking a single cent.</p>
+</div>
+<div class="mt-4">
+<button class="text-primary font-button flex items-center gap-2 group-hover:gap-4 transition-all">
+                                Try Simulator Now <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="absolute right-[-20px] bottom-[-20px] w-64 h-64 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-[200px]" data-icon="token">token</span>
+</div>
+</div>
+<!-- Watchlist & Alerts -->
+<div class="col-span-12 md:col-span-4 p-stack-md bg-surface-container-low border border-outline-variant rounded-xl flex flex-col">
+<div class="flex gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="notifications_active">notifications_active</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Watchlist &amp; Alerts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Never miss a move. Set smart price triggers and curated lists for your favorite assets.</p>
+</div>
+<!-- AI Chatbot -->
+<div class="col-span-12 md:col-span-4 p-stack-md bg-primary-container text-on-primary-container rounded-xl flex flex-col justify-between group">
+<div>
+<div class="w-10 h-10 bg-on-primary-container/20 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">AI Trading Assistant</h3>
+<p class="font-body-md text-body-md opacity-90">Get sentiment analysis and trend predictions powered by our proprietary LLM.</p>
+</div>
+<div class="mt-6 flex items-center gap-2 p-2 bg-on-primary-container/10 rounded-lg">
+<div class="w-2 h-2 rounded-full bg-secondary-fixed animate-pulse"></div>
+<span class="font-label-mono text-[11px]">AI IS ANALYZING MARKET TRENDS...</span>
+</div>
+</div>
+<!-- Portfolio -->
+<div class="col-span-12 md:col-span-4 p-stack-md bg-white border border-surface-container-highest rounded-xl">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 bg-surface-container-high rounded-lg flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined" data-icon="pie_chart">pie_chart</span>
+</div>
+<span class="font-label-mono text-label-mono text-secondary">+2.4% Today</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Portfolio Visualizer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Track your allocations and risk metrics across all virtual and connected wallets.</p>
+</div>
+<!-- Premium -->
+<div class="col-span-12 p-stack-lg bg-inverse-surface text-inverse-on-surface rounded-xl flex flex-col md:flex-row items-center justify-between gap-stack-lg overflow-hidden relative">
+<div class="relative z-10 space-y-2">
+<div class="flex items-center gap-2 text-secondary-fixed">
+<span class="material-symbols-outlined" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-mono text-label-mono uppercase">Premium access</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg">Unlock Institutional Tools</h3>
+<p class="font-body-md text-body-md text-outline-variant max-w-lg">Get access to deep-liquidity heatmaps, whale tracking, and prioritized AI market signals.</p>
+<button class="mt-4 bg-secondary-container text-on-secondary-container px-6 py-2 rounded-lg font-button hover:bg-secondary-fixed-dim transition-colors">Upgrade to Premium</button>
+</div>
+<div class="w-full md:w-1/3 h-48 relative z-10">
+<div class="w-full h-full bg-cover bg-center rounded-lg shadow-2xl" data-alt="A futuristic, high-tech dashboard interface showing detailed crypto analytics with heatmaps and advanced metric grids. Dark mode aesthetic with glowing neon blue and green highlights, emphasizing professional grade trading software and premium data visualization." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDIh6aHeqUtzWa93_MOZhLNW7YXbigisQZMGD33DFwBjQAh5js-iUOUuXa3A2978WwbJiCtjLGdNDjiA7JIj56c_fC9o9dlSQKOVtYwP2OXClvI1YVrTs_x8gWl_4oFdIv2VpeSMR2IYs69a5q2RQw3QW-wxEE_LD2aPwAG9S9Z-SBHnTdDLYbe6-onb8eapVLMbPLMMJX-W6-fx0Mma77iMdOA06NQTeZK1X3bGmm1nQ8WCYWcj7duO6K1Gmdtjzqn0cyp0Y5ooTM')"></div>
+</div>
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 to-transparent opacity-30"></div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-margin-desktop py-stack-xl text-center bg-surface-container-low rounded-3xl mx-margin-desktop my-stack-lg overflow-hidden relative">
+<div class="relative z-10 space-y-stack-md">
+<h2 class="font-headline-xl text-headline-xl">Ready to join the Arena?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Start your journey today with $100k in virtual capital and zero risk.</p>
+<div class="flex justify-center pt-stack-md">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-xl font-button text-lg hover:shadow-xl hover:-translate-y-1 transition-all active:translate-y-0">Create Free Account</button>
+</div>
+</div>
+<!-- Decorative elements -->
+<div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-desktop flex flex-col md:flex-row justify-between items-start gap-stack-lg bg-surface-container-highest mt-stack-lg">
+<div class="space-y-4 max-w-xs">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">CryptoArena</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Professional grade trading terminal for everyone. Track, analyze, and master the markets with zero risk.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-8">© 2024 CryptoArena India. Professional Grade Trading.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-stack-lg">
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-label-mono text-on-surface font-bold uppercase mb-2">Platform</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">Markets</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">Features</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">Pricing</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-label-mono text-on-surface font-bold uppercase mb-2">Company</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">About</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">Careers</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-mono text-label-mono text-on-surface font-bold uppercase mb-2">Legal</span>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">Terms of Service</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-all" href="#">Cookie Policy</a>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<span class="font-label-mono text-label-mono text-on-surface font-bold uppercase">Stay Updated</span>
+<div class="flex">
+<input class="bg-surface-container-lowest border border-outline-variant px-4 py-2 rounded-l-lg focus:outline-none w-full" placeholder="Email address" type="email"/>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-r-lg font-button">Join</button>
+</div>
+<div class="flex gap-4 mt-2">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">public</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">chat</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">trending_up</span>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for scroll effects
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+
+        // Hover animations for cards
+        document.querySelectorAll('.bento-grid > div').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                // Subtle lift already handled by tailwind, but can add JS logic here
+            });
+        });
+    </script>
+</body></html>

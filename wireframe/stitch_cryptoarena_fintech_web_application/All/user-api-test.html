@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User API Tester</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        margin:40px;
+        background:#f4f4f4;
+    }
+
+    h1{
+        color:#333;
+    }
+
+    .card{
+        background:white;
+        padding:20px;
+        margin-bottom:20px;
+        border-radius:10px;
+        box-shadow:0 0 8px rgba(0,0,0,0.2);
+    }
+
+    input, textarea{
+        width:100%;
+        padding:10px;
+        margin:8px 0;
+    }
+
+    button{
+        padding:10px 20px;
+        cursor:pointer;
+        background:#007bff;
+        color:white;
+        border:none;
+        border-radius:5px;
+    }
+
+    button:hover{
+        background:#0056b3;
+    }
+
+    pre{
+        background:#222;
+        color:#00ff00;
+        padding:15px;
+        overflow:auto;
+    }
+</style>
+
+</head>
+<body>
+
+<h1>User API Tester</h1>
+
+<!-- Add User -->
+<div class="card">
+
+<h2>Add User</h2>
+
+<textarea id="userJson" rows="15">
+{
+    "userName":"nihal",
+    "email":"nihal@gmail.com",
+    "password":"12345",
+    "firstName":"Nihal",
+    "lastName":"Sathawane",
+    "phone":"9876543210"
+}
+</textarea>
+
+<button onclick="addUser()">Add User</button>
+
+</div>
+
+<!-- Get All -->
+<div class="card">
+
+<h2>Get All Users</h2>
+
+<button onclick="getAllUsers()">Get Users</button>
+
+</div>
+
+<!-- Get By Id -->
+<div class="card">
+
+<h2>Get User By Id</h2>
+
+<input type="number" id="getId">
+
+<button onclick="getUserById()">Search</button>
+
+</div>
+
+<!-- Get By Username -->
+<div class="card">
+
+<h2>Get User By Username</h2>
+
+<input type="text" id="username">
+
+<button onclick="getByUsername()">Search</button>
+
+</div>
+
+<!-- Get By Email -->
+<div class="card">
+
+<h2>Get User By Email</h2>
+
+<input type="text" id="email">
+
+<button onclick="getByEmail()">Search</button>
+
+</div>
+
+<!-- Update -->
+<div class="card">
+
+<h2>Update User</h2>
+
+<input type="number" id="updateId" placeholder="User Id">
+
+<textarea id="updateJson" rows="15">
+{
+    "userName":"updatedUser",
+    "email":"updated@gmail.com",
+    "password":"99999",
+    "firstName":"Updated",
+    "lastName":"User",
+    "phone":"9999999999"
+}
+</textarea>
+
+<button onclick="updateUser()">Update</button>
+
+</div>
+
+<!-- Delete -->
+<div class="card">
+
+<h2>Delete User</h2>
+
+<input type="number" id="deleteId">
+
+<button onclick="deleteUser()">Delete</button>
+
+</div>
+
+<h2>Response</h2>
+
+<pre id="result"></pre>
+
+<script>
+
+const BASE_URL="http://localhost:8080/api/users";
+
+function show(data){
+    document.getElementById("result").textContent=
+    JSON.stringify(data,null,4);
+}
+
+async function addUser(){
+
+    const user=JSON.parse(document.getElementById("userJson").value);
+
+    const response=await fetch(BASE_URL,{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(user)
+    });
+
+    show(await response.json());
+
+}
+
+async function getAllUsers(){
+
+    const response=await fetch(BASE_URL);
+
+    show(await response.json());
+
+}
+
+async function getUserById(){
+
+    const id=document.getElementById("getId").value;
+
+    const response=await fetch(BASE_URL+"/"+id);
+
+    show(await response.json());
+
+}
+
+async function getByUsername(){
+
+    const username=document.getElementById("username").value;
+
+    const response=await fetch(BASE_URL+"/username/"+username);
+
+    show(await response.json());
+
+}
+
+async function getByEmail(){
+
+    const email=document.getElementById("email").value;
+
+    const response=await fetch(BASE_URL+"/email/"+email);
+
+    show(await response.json());
+
+}
+
+async function updateUser(){
+
+    const id=document.getElementById("updateId").value;
+
+    const user=JSON.parse(document.getElementById("updateJson").value);
+
+    const response=await fetch(BASE_URL+"/"+id,{
+        method:"PUT",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(user)
+    });
+
+    show(await response.json());
+
+}
+
+async function deleteUser(){
+
+    const id=document.getElementById("deleteId").value;
+
+    const response=await fetch(BASE_URL+"/"+id,{
+        method:"DELETE"
+    });
+
+    show(await response.text());
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CryptoArena | Premium Subscription</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9ff",
+                    "inverse-primary": "#b7c4ff",
+                    "on-primary-container": "#dfe3ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#dee3eb",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c3c5d9",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#5cfd80",
+                    "inverse-on-surface": "#edf1f9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#cc0d11",
+                    "on-primary-fixed-variant": "#0038b6",
+                    "primary-fixed": "#dde1ff",
+                    "surface-dim": "#d6dae2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#a10007",
+                    "inverse-surface": "#2c3137",
+                    "tertiary-fixed": "#ffdad5",
+                    "secondary": "#006e2a",
+                    "surface-tint": "#004ced",
+                    "surface-container-high": "#e4e8f1",
+                    "on-surface": "#171c22",
+                    "surface-container-low": "#f0f4fc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171c22",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "secondary-fixed": "#69ff87",
+                    "background": "#f7f9ff",
+                    "surface": "#f7f9ff",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0052ff",
+                    "on-primary-fixed": "#001452",
+                    "secondary-fixed-dim": "#3ce36a",
+                    "surface-variant": "#dee3eb",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eaeef6",
+                    "on-secondary-fixed": "#002108",
+                    "on-secondary-fixed-variant": "#00531e",
+                    "outline": "#737688",
+                    "on-surface-variant": "#434656",
+                    "on-tertiary-fixed": "#410001",
+                    "on-secondary-container": "#00732c",
+                    "primary": "#003ec7",
+                    "on-tertiary-container": "#ffddd8",
+                    "tertiary-fixed-dim": "#ffb4aa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "24px",
+                    "stack-sm": "8px",
+                    "container-max": "1440px",
+                    "stack-xs": "4px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "button": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .premium-card-gradient {
+            background: linear-gradient(135deg, #f7f9ff 0%, #e4e8f1 100%);
+        }
+        .active-ring {
+            box-shadow: 0 0 0 2px #003ec7, 0 8px 24px rgba(0, 62, 199, 0.12);
+        }
+        .glass-blur {
+            backdrop-filter: blur(8px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface font-body-md overflow-x-hidden">
+<!-- SideNavBar (Authority: SideNavBar Shared Component) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-stack-lg border-r border-outline-variant bg-surface-container-low dark:bg-inverse-surface w-64 z-50">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">CryptoArena</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Pro Trader</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-mono text-label-mono">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">show_chart</span>
+<span class="font-label-mono text-label-mono">Markets</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">star</span>
+<span class="font-label-mono text-label-mono">Watchlist</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-mono text-label-mono">Alerts</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-mono text-label-mono">Paper Trading</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+<span class="font-label-mono text-label-mono">Portfolio</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-label-mono text-label-mono">Leaderboard</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-mono text-label-mono">AI Chatbot</span>
+</a>
+<!-- Active State: Premium (Current Page) -->
+<a class="flex items-center gap-stack-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="font-label-mono text-label-mono">Premium</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-4">
+<div class="p-4 bg-primary rounded-xl text-on-primary">
+<p class="font-bold text-sm mb-1">Upgrade to Premium</p>
+<p class="text-xs opacity-80 mb-3">Get professional grade tools and real-time insights.</p>
+<button class="w-full bg-on-primary text-primary py-2 rounded-lg text-xs font-bold hover:bg-primary-fixed transition-colors">Upgrade Now</button>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-mono text-label-mono">Profile</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-error">logout</span>
+<span class="font-label-mono text-label-mono text-error">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen relative">
+<!-- Atmospheric Background Element -->
+<div class="absolute top-0 right-0 w-1/2 h-1/2 pointer-events-none opacity-20 overflow-hidden">
+
+</div>
+<div class="max-w-6xl mx-auto px-margin-desktop py-12 relative z-10">
+<!-- Header Section -->
+<header class="text-center mb-16">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-mono text-[11px] font-bold mb-6">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+                    INSTITUTIONAL GRADE TRADING
+                </div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-4">Elevate Your Trading Edge</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                    Access high-frequency data, advanced AI insights, and unlimited automation tools designed for professional cryptocurrency traders.
+                </p>
+</header>
+<!-- Pricing Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 max-w-4xl mx-auto">
+<!-- Monthly Plan -->
+<div class="group relative bg-surface border border-outline-variant p-8 rounded-xl transition-all duration-300 hover:shadow-xl hover:border-primary">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Monthly Pro</h3>
+<p class="text-on-surface-variant font-body-sm">Flexible monthly access</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg group-hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+</div>
+</div>
+<div class="mb-8 flex items-baseline gap-1">
+<span class="text-3xl font-bold">₹199</span>
+<span class="text-on-surface-variant font-label-mono">/ month</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-on-surface font-body-md">Unlimited Watchlist</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-on-surface font-body-md">Unlimited Price Alerts</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-on-surface font-body-md">AI Chatbot Access</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-on-surface font-body-md">Priority Support</span>
+</li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary rounded-lg font-button text-button hover:opacity-90 active:scale-[0.98] transition-all">
+                        Upgrade Now
+                    </button>
+</div>
+<!-- Yearly Plan (Best Value) -->
+<div class="group relative bg-surface-container-lowest border-2 border-primary p-8 rounded-xl shadow-lg active-ring">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 bg-primary text-on-primary rounded-full font-label-mono text-[10px] font-bold">
+                        RECOMMENDED &amp; SAVES 15%
+                    </div>
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">Yearly Alpha</h3>
+<p class="text-on-surface-variant font-body-sm">Our most popular plan</p>
+</div>
+<div class="p-3 bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+<div class="mb-8 flex items-baseline gap-1">
+<span class="text-3xl font-bold">₹1999</span>
+<span class="text-on-surface-variant font-label-mono">/ year</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-on-surface font-body-md">Unlimited Watchlist</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-on-surface font-body-md">Unlimited Price Alerts</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-on-surface font-body-md">AI Chatbot Access</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-on-surface font-body-md">Priority Support</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+<span class="text-primary font-bold font-body-md">Advanced Trade Signals</span>
+</li>
+</ul>
+<button class="w-full py-4 bg-primary text-on-primary rounded-lg font-button text-button hover:opacity-90 active:scale-[0.98] transition-all shadow-md shadow-primary/20">
+                        Upgrade Now
+                    </button>
+</div>
+</div>
+<!-- Bento Feature Section -->
+<section class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 mb-8">
+<h4 class="font-headline-md text-headline-md text-on-surface border-l-4 border-primary pl-4">Premium Ecosystem</h4>
+</div>
+<div class="col-span-12 md:col-span-7 bg-surface-container-low p-margin-desktop rounded-2xl flex flex-col justify-between border border-outline-variant min-h-[320px]">
+<div>
+<h5 class="font-headline-md text-headline-md mb-2">Institutional Intelligence</h5>
+<p class="text-on-surface-variant font-body-md max-w-md">Our AI Chatbot utilizes real-time on-chain data and global news sentiment to provide actionable trade insights in seconds.</p>
+</div>
+<div class="mt-8 overflow-hidden rounded-xl h-40 relative">
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent z-10"></div>
+<img class="w-full h-full object-cover" data-alt="A clean high-tech dashboard interface showing complex cryptocurrency trading charts with glowing green and red indicators. The design is minimalist, professional, and follows a light mode aesthetic with soft blue accents. The visual style is focused on clarity and data density with professional financial typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTUG9_XTd_oeG-X02wROfZSIlm3-6GbMqKNzGe3GknqJhtiPgbSo3LFjgoK_ZCuqXGMPKjIa6HLRSvdWnKHeM5Xi662sF545Tm6h-B0ML-2n0SP0L35QXcr3rk-R3kpev78EEKAKv5ChxnIUQWlF_LRmcbjR0s7hSVYEqdTztpYA9Wi_A7f25d_XpUSoidsmFKgnlpyzDS1ZeHuBt9lAcnkY3xMHAOr-tb4z1gl5uC7rFVirRx5EjRzbClMW03_LPkM2mt4JKHALU"/>
+</div>
+</div>
+<div class="col-span-12 md:col-span-5 flex flex-col gap-gutter">
+<div class="bg-primary text-on-primary p-margin-desktop rounded-2xl flex-1 border border-primary-container relative overflow-hidden">
+<span class="material-symbols-outlined absolute top-4 right-4 opacity-20 text-6xl">flash_on</span>
+<h5 class="font-headline-md text-headline-md mb-2">Zero Latency</h5>
+<p class="text-on-primary-container font-body-sm opacity-90">Priority servers ensure your alerts and watchlists update at microsecond intervals, giving you the edge in volatile markets.</p>
+</div>
+<div class="bg-surface-container-highest p-margin-desktop rounded-2xl flex-1 border border-outline-variant flex items-center gap-6">
+<div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center flex-shrink-0 border border-outline-variant shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl">support_agent</span>
+</div>
+<div>
+<h5 class="font-headline-md text-headline-md mb-1">Human Priority</h5>
+<p class="text-on-surface-variant font-body-sm">Skip the queue with 24/7 access to our senior trading desk support team.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Trust Bar -->
+<div class="mt-24 pt-12 border-t border-outline-variant flex flex-col items-center">
+<p class="text-on-surface-variant font-label-mono text-[10px] uppercase tracking-widest mb-8">Trusted by Professional Traders Globally</p>
+<div class="flex flex-wrap justify-center gap-12 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all">
+<span class="font-headline-md text-on-surface tracking-tighter">BITSTRAT</span>
+<span class="font-headline-md text-on-surface tracking-tighter">QUANTUM.IO</span>
+<span class="font-headline-md text-on-surface tracking-tighter">CRYPTOHOLD</span>
+<span class="font-headline-md text-on-surface tracking-tighter">ALPHAVEST</span>
+</div>
+</div>
+</div>
+<!-- Footer (Authority: Footer Shared Component) -->
+<footer class="w-full py-stack-lg px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-highest dark:bg-on-surface mt-20">
+<div>
+<h6 class="font-headline-md text-headline-md font-bold text-on-surface">CryptoArena</h6>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 CryptoArena India. Professional Grade Trading.</p>
+</div>
+<div class="flex flex-wrap gap-x-8 gap-y-4">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Markets</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Features</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Pricing</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">About</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline transition-all" href="#">Terms of Service</a>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for plan selection
+        document.querySelectorAll('.group').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Simple visibility check for elements
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.group, section').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

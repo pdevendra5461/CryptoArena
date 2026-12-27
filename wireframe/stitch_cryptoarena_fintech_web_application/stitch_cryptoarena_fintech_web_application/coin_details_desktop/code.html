@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bitcoin (BTC) | CryptoArena Pro Trader</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9ff",
+                    "inverse-primary": "#b7c4ff",
+                    "on-primary-container": "#dfe3ff",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#dee3eb",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c3c5d9",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#5cfd80",
+                    "inverse-on-surface": "#edf1f9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#cc0d11",
+                    "on-primary-fixed-variant": "#0038b6",
+                    "primary-fixed": "#dde1ff",
+                    "surface-dim": "#d6dae2",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#a10007",
+                    "inverse-surface": "#2c3137",
+                    "tertiary-fixed": "#ffdad5",
+                    "secondary": "#006e2a",
+                    "surface-tint": "#004ced",
+                    "surface-container-high": "#e4e8f1",
+                    "on-surface": "#171c22",
+                    "surface-container-low": "#f0f4fc",
+                    "on-error-container": "#93000a",
+                    "on-background": "#171c22",
+                    "primary-fixed-dim": "#b7c4ff",
+                    "secondary-fixed": "#69ff87",
+                    "background": "#f7f9ff",
+                    "surface": "#f7f9ff",
+                    "on-tertiary-fixed-variant": "#930005",
+                    "primary-container": "#0052ff",
+                    "on-primary-fixed": "#001452",
+                    "secondary-fixed-dim": "#3ce36a",
+                    "surface-variant": "#dee3eb",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#eaeef6",
+                    "on-secondary-fixed": "#002108",
+                    "on-secondary-fixed-variant": "#00531e",
+                    "outline": "#737688",
+                    "on-surface-variant": "#434656",
+                    "on-tertiary-fixed": "#410001",
+                    "on-secondary-container": "#00732c",
+                    "primary": "#003ec7",
+                    "on-tertiary-container": "#ffddd8",
+                    "tertiary-fixed-dim": "#ffb4aa"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "24px",
+                    "stack-sm": "8px",
+                    "container-max": "1440px",
+                    "stack-xs": "4px",
+                    "stack-lg": "24px",
+                    "margin-mobile": "16px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "headline-xl": ["Inter"],
+                    "button": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-mono": ["13px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .chart-gradient { background: linear-gradient(to bottom, rgba(0, 82, 255, 0.1), transparent); }
+        .glass-panel { backdrop-filter: blur(8px); background-color: rgba(255, 255, 255, 0.8); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-stack-lg border-r border-outline-variant bg-surface-container-low dark:bg-inverse-surface w-64 z-[60] hidden md:flex">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">CryptoArena</h1>
+<p class="text-on-surface-variant text-[10px] uppercase tracking-widest font-bold">Pro Trader</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-mono text-label-mono">Dashboard</span>
+</a>
+<a class="flex items-center gap-stack-md bg-secondary-container text-on-secondary-container rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">show_chart</span>
+<span class="font-label-mono text-label-mono">Markets</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">star</span>
+<span class="font-label-mono text-label-mono">Watchlist</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-mono text-label-mono">Alerts</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-mono text-label-mono">Paper Trading</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-3 mx-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">pie_chart</span>
+<span class="font-label-mono text-label-mono">Portfolio</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<div class="bg-primary/10 rounded-xl p-4 mb-6 border border-primary/20">
+<p class="text-primary font-bold text-xs uppercase mb-1">Elite Access</p>
+<p class="text-on-surface-variant text-xs mb-3">Get advanced AI signals and lower fees.</p>
+<button class="w-full bg-primary text-white py-2 rounded-lg text-button font-button hover:opacity-90 transition-opacity">Upgrade to Premium</button>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="font-label-mono text-label-mono">Profile</span>
+</a>
+<a class="flex items-center gap-stack-md text-on-surface-variant hover:bg-surface-container-high rounded-lg px-4 py-2 transition-transform duration-150 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-label-mono text-label-mono">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 flex-1 min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant">
+<div class="flex items-center gap-stack-md flex-1">
+<div class="relative w-full max-w-md hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="Search markets (BTC, ETH, SOL...)" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-6 items-center">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">Markets</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Trade</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Academy</a>
+</nav>
+<div class="flex items-center gap-3 border-l border-outline-variant pl-6">
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary/20 flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a modern financial trader in their early 30s, wearing a clean charcoal grey sweater, in a bright high-end office with soft bokeh background and cool blue studio lighting to match the CryptoArena brand aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuz4x_zTN1oiroKF-_gMWTGlKdn_IKCF8Sq81a-lV9yZjDUYuVAOmeglJ_H5e6CBrWu9xgSSVVdTueyPePoLoF5KHRcAVZISbKwK9pyaE82pNWYFb1VW7HGKhpjcymYYIScC2fGhA95Pzf75FBlXMrO11YTwoZ4xKKJScn7UDQy9z1YYxyJPB2w2mKngt7nqgsKtxYUI36LV6K_xTzFatxePfvnBTq512W5sDF6fp2R_UNrmBonv8LtCWZCLVYkdFPAx2zqV9GK08"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-margin-desktop space-y-stack-lg">
+<!-- Coin Header Section -->
+<section class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-stack-lg">
+<div class="flex items-center gap-stack-md">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center border border-outline-variant shadow-sm">
+<img class="w-10 h-10 object-contain" data-alt="The official high-definition Bitcoin logo featuring the iconic slanted orange 'B' with two vertical strokes, set against a pristine, glowing white background. The style is crisp, institutional, and high-fidelity for a professional trading interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjH58AgaKcmJJqzYGamn-L7YD6x545d9cStfXW2d_tsW8u93w3JwGUaRd4wCUhQTFv-RsKEGC4lmrbBf0KC9_tPUi2rcv1oR1MqBu0fPl3AzQ7IxhwIYeOErMHc9uoNoNtJzJ2CLlFe-sJZM2LPcz11XoQjty5soEk8Z5EidBaajbG_RC-HJ5QCU8Xbi8sp2FPMHtuKsa61lTC8c5cftNJzKizgrzrx2fAfKXj-y_PphSn9Jqs3ir53jAAeGTGecw5h-tNYMy2EZs"/>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-lg text-headline-lg">Bitcoin</h2>
+<span class="text-on-surface-variant font-label-mono px-2 py-1 bg-surface-container-high rounded uppercase">BTC</span>
+</div>
+<div class="flex items-center gap-4 mt-1">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">$64,382.45</span>
+<span class="text-secondary font-bold flex items-center text-body-md">
+<span class="material-symbols-outlined text-sm">arrow_upward</span>
+                                2.45%
+                            </span>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap gap-stack-sm">
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-button text-button text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">star</span>
+                        Add to Watchlist
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 border border-outline-variant rounded-lg font-button text-button text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+                        Set Alert
+                    </button>
+<button class="px-6 py-2 bg-secondary text-white rounded-lg font-button text-button hover:opacity-90 shadow-md transition-all active:scale-95">
+                        Buy (Paper)
+                    </button>
+<button class="px-6 py-2 bg-tertiary text-white rounded-lg font-button text-button hover:opacity-90 shadow-md transition-all active:scale-95">
+                        Sell
+                    </button>
+</div>
+</section>
+<!-- Main Dashboard Layout -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Chart Area (8 cols) -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<!-- Tabs and Chart Panel -->
+<div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="flex items-center border-b border-outline-variant px-6 h-14 bg-surface-container-low">
+<div class="flex gap-8 h-full">
+<button class="h-full border-b-2 border-primary text-primary font-bold text-body-md">Overview</button>
+<button class="h-full text-on-surface-variant hover:text-on-surface font-medium text-body-md transition-colors">Market Data</button>
+<button class="h-full text-on-surface-variant hover:text-on-surface font-medium text-body-md transition-colors">Price History</button>
+</div>
+<div class="ml-auto flex gap-2">
+<button class="px-2 py-1 text-[11px] font-bold bg-primary/10 text-primary rounded">1H</button>
+<button class="px-2 py-1 text-[11px] font-bold text-on-surface-variant hover:bg-surface-container-high rounded">1D</button>
+<button class="px-2 py-1 text-[11px] font-bold text-on-surface-variant hover:bg-surface-container-high rounded">1W</button>
+<button class="px-2 py-1 text-[11px] font-bold text-on-surface-variant hover:bg-surface-container-high rounded">1M</button>
+<button class="px-2 py-1 text-[11px] font-bold text-on-surface-variant hover:bg-surface-container-high rounded">1Y</button>
+<button class="px-2 py-1 text-[11px] font-bold text-on-surface-variant hover:bg-surface-container-high rounded">ALL</button>
+</div>
+</div>
+<div class="p-6">
+<!-- Price Chart Mockup -->
+<div class="h-[400px] w-full relative flex flex-col justify-between">
+<div class="absolute inset-0 flex items-end">
+<svg class="w-full h-full preserve-aspect-ratio-none" viewbox="0 0 1000 400">
+<defs>
+<lineargradient id="chartGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(0, 82, 255, 0.2);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(0, 82, 255, 0);stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+<path d="M0,350 Q100,340 200,320 T400,200 T600,280 T800,100 T1000,50 L1000,400 L0,400 Z" fill="url(#chartGradient)"></path>
+<path d="M0,350 Q100,340 200,320 T400,200 T600,280 T800,100 T1000,50" fill="none" stroke="#0052ff" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+</div>
+<!-- Grid Lines -->
+<div class="w-full h-full flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-on-surface-variant w-full"></div>
+<div class="border-t border-on-surface-variant w-full"></div>
+<div class="border-t border-on-surface-variant w-full"></div>
+<div class="border-t border-on-surface-variant w-full"></div>
+<div class="border-t border-on-surface-variant w-full"></div>
+</div>
+<!-- Values Over Chart -->
+<div class="absolute top-4 left-4 flex gap-4">
+<div class="glass-panel px-3 py-1.5 rounded border border-outline-variant/30 shadow-sm">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase block leading-none mb-1">Current Price</span>
+<span class="font-label-mono text-body-md">$64,382.45</span>
+</div>
+<div class="glass-panel px-3 py-1.5 rounded border border-outline-variant/30 shadow-sm">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase block leading-none mb-1">24h High</span>
+<span class="font-label-mono text-body-md">$65,210.00</span>
+</div>
+</div>
+</div>
+<!-- Volume Histogram Mock -->
+<div class="mt-6 h-16 flex items-end gap-1 opacity-40">
+<div class="flex-1 bg-surface-variant h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary-fixed-dim h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary-fixed-dim h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-tertiary-fixed-dim h-[95%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[35%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-secondary-fixed-dim h-[60%] rounded-t-sm"></div>
+</div>
+</div>
+</div>
+<!-- Market Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="text-on-surface-variant font-bold text-[11px] uppercase tracking-wider mb-4">Market Cap</h3>
+<p class="font-headline-md text-headline-md mb-1">$1.26 Trillion</p>
+<span class="text-secondary text-xs font-bold font-label-mono">+1.2% in 24h</span>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="text-on-surface-variant font-bold text-[11px] uppercase tracking-wider mb-4">Circulating Supply</h3>
+<p class="font-headline-md text-headline-md mb-1">19.72M BTC</p>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-2">
+<div class="h-full bg-primary w-[94%] rounded-full"></div>
+</div>
+<span class="text-on-surface-variant text-[10px] block mt-1">94% of total supply reached</span>
+</div>
+<div class="bg-white p-6 rounded-xl border border-outline-variant shadow-sm">
+<h3 class="text-on-surface-variant font-bold text-[11px] uppercase tracking-wider mb-4">Trading Volume (24h)</h3>
+<p class="font-headline-md text-headline-md mb-1">$34.8 Billion</p>
+<span class="text-tertiary text-xs font-bold font-label-mono">-8.4% in 24h</span>
+</div>
+</div>
+</div>
+<!-- Side Info Panel (4 cols) -->
+<div class="col-span-12 lg:col-span-4 space-y-gutter">
+<!-- Trade Widget -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant">
+<h3 class="font-headline-md text-headline-md mb-4">Quick Trade</h3>
+<div class="flex p-1 bg-surface-container-low rounded-lg mb-6">
+<button class="flex-1 py-2 bg-white rounded shadow-sm text-primary font-bold text-button">Buy</button>
+<button class="flex-1 py-2 text-on-surface-variant font-medium text-button hover:bg-surface-container-high transition-colors">Sell</button>
+</div>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Spend</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-label-mono focus:ring-2 focus:ring-primary outline-none" type="number" value="1000"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">USD</span>
+</div>
+</div>
+<div class="flex justify-center -my-2 relative z-10">
+<div class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center border-4 border-white shadow-md">
+<span class="material-symbols-outlined text-[20px]">swap_vert</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase mb-2">Receive (Approx)</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3 font-label-mono outline-none opacity-80" readonly="" type="text" value="0.015523"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-bold">BTC</span>
+</div>
+</div>
+</div>
+<!-- Trade Slider -->
+<div class="mt-6">
+<input class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" max="100" min="0" type="range" value="50"/>
+<div class="flex justify-between mt-2 text-[10px] font-bold text-on-surface-variant">
+<span>25%</span>
+<span>50%</span>
+<span>75%</span>
+<span>100%</span>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-button text-body-lg mt-8 shadow-lg hover:opacity-95 transition-opacity active:scale-[0.98]">
+                                Confirm Order
+                            </button>
+</div>
+<div class="p-4 bg-surface-container-lowest flex items-center justify-between">
+<span class="text-xs text-on-surface-variant">Available Balance:</span>
+<span class="font-label-mono text-xs font-bold">$124,500.00 USD</span>
+</div>
+</div>
+<!-- News/Sentiment Card -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm p-6">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md">Market Sentiment</h3>
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<div class="flex items-center gap-6 mb-8">
+<div class="w-24 h-24 rounded-full border-8 border-secondary-container flex items-center justify-center flex-col relative">
+<span class="text-headline-md font-bold text-secondary">78</span>
+<span class="text-[10px] text-on-surface-variant font-bold uppercase">Greed</span>
+<svg class="absolute inset-0 -rotate-90 w-full h-full overflow-visible">
+<circle cx="50%" cy="50%" fill="transparent" r="44" stroke="#006e2a" stroke-dasharray="276" stroke-dashoffset="60" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+</div>
+<div class="flex-1 space-y-3">
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span>Bullish</span>
+<span>72%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[72%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs mb-1">
+<span>Bearish</span>
+<span>28%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[28%]"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<p class="text-xs text-on-surface-variant font-bold uppercase border-b border-outline-variant pb-2">Top Insights</p>
+<div class="flex gap-3">
+<div class="w-2 h-2 rounded-full bg-secondary shrink-0 mt-1.5"></div>
+<p class="text-body-sm">Institutional inflow increased by 14% over the last 48 hours.</p>
+</div>
+<div class="flex gap-3">
+<div class="w-2 h-2 rounded-full bg-tertiary shrink-0 mt-1.5"></div>
+<p class="text-body-sm">Resistance at $66,000 remains strong with high sell volume.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-stack-lg px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-stack-md bg-surface-container-highest dark:bg-on-surface mt-12">
+<div class="flex flex-col items-center md:items-start gap-2">
+<h4 class="font-headline-md text-headline-md font-bold text-on-surface">CryptoArena</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant">© 2024 CryptoArena India. Professional Grade Trading.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all" href="#">Markets</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all" href="#">Features</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all" href="#">Pricing</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant hover:text-primary underline transition-all" href="#">Terms of Service</a>
+</div>
+</footer>
+</main>
+<script>
+        // Simple Micro-interaction for Trade Slider
+        const slider = document.querySelector('input[type="range"]');
+        const receiveInput = document.querySelector('input[readonly]');
+        const spendInput = document.querySelector('input[type="number"]');
+
+        slider.addEventListener('input', (e) => {
+            const percent = e.target.value / 100;
+            const maxBalance = 124500;
+            const spend = maxBalance * percent;
+            spendInput.value = spend.toFixed(2);
+            receiveInput.value = (spend / 64382.45).toFixed(6);
+        });
+
+        spendInput.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value) || 0;
+            receiveInput.value = (val / 64382.45).toFixed(6);
+            slider.value = (val / 124500) * 100;
+        });
+    </script>
+</body></html>
