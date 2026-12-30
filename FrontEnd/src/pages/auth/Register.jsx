@@ -82,7 +82,7 @@ export const Register = () => {
           label="Username"
           type="text"
           icon={User}
-          placeholder="Nihal"
+          placeholder="Enter username"
           error={errors.userName?.message}
           {...register("userName", {
             required: "Username is required",

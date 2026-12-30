@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useParams, NavLink, useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Star,
   Bell,
@@ -12,7 +12,7 @@ import {
 import { marketApi } from '../../api/market';
 import { useAuth } from '../../contexts/AuthContext';
 import { useWatchlist } from '../../contexts/WatchlistContext';
-import { usePaperTrading } from '../../contexts/PaperTradingContext';
+import { tradingApi } from '../../api/trading';
 import { useNotifications } from '../../contexts/NotificationContext';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -28,7 +28,7 @@ export const CoinDetailsPage = () => {
   const navigate = useNavigate();
   const { isAuthenticated } = useAuth();
   const { isBookmarked, toggleWatchlist } = useWatchlist();
-  const { executeTrade } = usePaperTrading();
+  const queryClient = useQueryClient();
   const { showToast } = useNotifications();
 
   const [timeframe, setTimeframe] = useState('24h');
@@ -70,12 +70,23 @@ export const CoinDetailsPage = () => {
       return;
     }
     try {
-      await executeTrade({
-        coin,
-        type: tradeType,
-        amount: tradeAmount,
-        price: coin.price,
-      });
+		await tradingApi.executeOrder({
+		  coin,
+		  type: tradeType,
+		  amount: tradeAmount,
+		});
+
+		await queryClient.invalidateQueries({
+		  queryKey: ['portfolio'],
+		});
+
+		await queryClient.invalidateQueries({
+		  queryKey: ['holdings'],
+		});
+
+		await queryClient.invalidateQueries({
+		  queryKey: ['transactions'],
+		});
       showToast(`Successfully executed ${tradeType} order for ${tradeAmount} ${coin.symbol}!`, 'success');
     } catch (err) {
       showToast(err.message, 'error');

@@ -190,7 +190,16 @@ export const AuthProvider = ({ children }) => {
     setUser(updatedUser);
 
   };
-
+  
+  // ================= Update Virtual Balance =================
+  const updateVirtualBalance = (newBalance) => {
+    setUser((prevUser) =>
+      prevUser
+        ? { ...prevUser, virtualBalance: newBalance }
+        : prevUser
+    );
+  };
+  
   // ================= Derived Values =================
 
   const isAdmin = user?.role === "ADMIN";
@@ -214,6 +223,7 @@ export const AuthProvider = ({ children }) => {
         resetPassword,
 
         upgradeToPremium,
+		updateVirtualBalance,
       }}
     >
       {children}
