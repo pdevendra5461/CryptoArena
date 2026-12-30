@@ -33,48 +33,7 @@ CryptoArena is a full-stack cryptocurrency monitoring and paper trading platform
 
 ## System Architecture
 
-## System Architecture
-
-```mermaid
-flowchart TD
-    U["User / Web Browser"] --> UI["React.js Frontend"]
-    UI --> GW["Spring Cloud API Gateway"]
-
-    GW --> CORE["Core Backend Service"]
-    GW --> MARKET["Market Service"]
-    GW --> AI["AI Assistant Service"]
-
-    GW -.-> DISC["Eureka Discovery Server"]
-    CORE -.-> DISC
-    MARKET -.-> DISC
-    AI -.-> DISC
-
-    CORE --> AUTH["Spring Security + JWT"]
-    CORE --> TRADE["Paper Trading & Portfolio"]
-    CORE --> ALERT["Watchlist & Price Alerts"]
-    CORE --> PAY["Subscription & Payments"]
-
-    CORE --> DB[("MySQL Database")]
-    MARKET --> DB
-
-    MARKET --> CG["CoinGecko API"]
-    AI --> GEM["Google Gemini API"]
-    PAY --> RP["Razorpay API"]
-
-    classDef frontend fill:#0891b2,color:#fff,stroke:#155e75
-    classDef gateway fill:#7c3aed,color:#fff,stroke:#5b21b6
-    classDef service fill:#15803d,color:#fff,stroke:#166534
-    classDef module fill:#1e40af,color:#fff,stroke:#1e3a8a
-    classDef external fill:#c2410c,color:#fff,stroke:#9a3412
-    classDef database fill:#475569,color:#fff,stroke:#334155
-
-    class U,UI frontend
-    class GW,DISC gateway
-    class CORE,MARKET,AI service
-    class AUTH,TRADE,ALERT,PAY module
-    class CG,GEM,RP external
-    class DB database
-```
+![CryptoArena System Architecture](architecture.png)
 
 ## Project Structure
 
