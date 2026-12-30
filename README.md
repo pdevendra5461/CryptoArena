@@ -35,6 +35,39 @@ CryptoArena is a full-stack cryptocurrency monitoring and paper trading platform
 
 ![CryptoArena System Architecture](architecture.png)
 
+## Application Screenshots
+
+### Registration
+![Registration](screenshots/register.png)
+
+### Login
+![Login](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Cryptocurrency Market
+![Market](screenshots/market.png)
+
+### Coin Details
+![Coin Details](screenshots/coin-details.png)
+
+### Paper Trading
+![Paper Trading](screenshots/trading.png)
+
+### Portfolio Analytics
+![Portfolio](screenshots/portfolio.png)
+
+### Watchlist
+![Watchlist](screenshots/watchlist.png)
+
+### Price Alerts
+![Price Alerts](screenshots/alerts.png)
+
+### Eureka Service Discovery
+![Eureka](screenshots/eureka-dashboard.png)
+
+
 ## Project Structure
 
 ```text
